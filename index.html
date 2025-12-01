@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MyNotes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="bg-blur"></div>
+
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">Notes</div>
+      <div class="top-actions">
+        <button id="btnSearchToggle" class="icon-btn" title="Search (/)">🔍</button>
+        <button id="btnToggleGrid" class="icon-btn" title="Toggle snap-to-grid">🔲</button>
+        <button id="btnResetPositions" class="icon-btn" title="Reset note positions">♻️</button>
+      </div>
+    </div>
+
+    <div id="searchRow" class="search-row hidden">
+      <input id="searchInput" type="text" placeholder="Search notes..." aria-label="Search notes" />
+    </div>
+
+    <!-- Canvas: fixed area (no scrollbars) -->
+    <div class="notes-wrapper fixed-canvas">
+      <div id="canvas" class="canvas" tabindex="0" aria-label="Notes canvas">
+        <div id="notesGrid" class="notes-grid"></div>
+      </div>
+    <div id="dustbin" class="dustbin" aria-hidden="false" title="Drag notes here to delete">
+      <div class="dustbin-icon">🗑️</div>
+      <div class="dustbin-label">Drop to delete</div>
+    </div>
+    </div>
+    
+    <div id="emptyState" class="empty-state hidden">
+      No notes yet — double-click canvas to add or hit +.
+    </div>
+  </div>
+
+  <button id="btnAdd" class="fab" title="Add note (n)">＋</button>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">New Note</h3>
+        <button id="btnClose" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <input id="noteTitle" type="text" placeholder="Title" aria-label="Note title" />
+        <textarea id="noteBody" rows="5" placeholder="Write your note..." aria-label="Note body"></textarea>
+
+        <div class="row">
+          <input id="noteTag" type="text" placeholder="Tag (work, idea...)" />
+          <select id="noteColor" aria-label="Note color">
+            <option value="">Default</option>
+            <option value="#C7F9CC">Mint</option>
+            <option value="#FDE68A">Soft Yellow</option>
+            <option value="#FBCFE8">Pink</option>
+            <option value="#BFDBFE">Light Blue</option>
+            <option value="#FCA5A5">Soft Red</option>
+          </select>
+        </div>
+
+        <hr />
+
+        <!-- Important + Timer controls -->
+        <div class="row">
+          <label><input id="noteImportant" type="checkbox" /> Mark as important</label>
+          <label style="margin-left:12px">Timer (minutes)
+            <input id="noteTimerMinutes" type="number" min="0" step="1" value="0" style="width:80px; margin-left:6px" />
+          </label>
+        </div>
+
+        <div class="row">
+          <button id="btnSave" class="btn primary">Save</button>
+          <button id="btnDelete" class="btn danger hidden">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
